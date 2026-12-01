@@ -3321,6 +3321,17 @@ window.addEventListener("load", syncNavHeight);
     {a:{n:"Rafeeuzzaman Rafee",c:"Iran",f:"ir"}, b:{n:"Nur Islam",c:"Turkey",f:"tr"}, hs:0, as:1},
     {a:{n:"Md Al Amin",c:"Italy",f:"it"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}, hs:0, as:7}
   ];
+  /* ============ Quarterfinal: RESULT (hs/as) ekhane rakha hoy —
+     bracket er pairing R16 winner theke auto ashe (renderQF), kintu
+     result ekhanei bosbe — SF slot + Total Goals er jonno.
+     Notun QF result asle ekhane hs/as bosbe; 4 ta match er pairing
+     CD_MATCHES er sathei miliye rakha. ============ */
+  var QF = [
+    {a:{n:"Sabbir Rahman",c:"United States",f:"us"}, b:{n:"HM Nahidul Islam",c:"Australia",f:"au"}, hs:0, as:3},
+    {a:{n:"Mohashin Mia",c:"Ivory Coast",f:"ci"}, b:{n:"Al Shahriar",c:"Uruguay",f:"uy"}},
+    {a:{n:"Yasir Arafat Simanto",c:"Austria",f:"at"}, b:{n:"HM Junaitul",c:"France",f:"fr"}},
+    {a:{n:"Nur Islam",c:"Turkey",f:"tr"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}}
+  ];
   /* ============ HERO STATS (Tournament 2): poster design er 4 ta card er
      value DATA theke auto hiseb hoy, hardcode na —
      অংশগ্রহণকারী = R32 pairing er sob unique player,
@@ -3382,7 +3393,7 @@ window.addEventListener("load", syncNavHeight);
       + '<div class="ko-when"><span class="kw-date">'+wDate+'</span><span class="kw-right"><span class="kw-time">'+wTime+'</span>'+statusHtml+'</span></div>'+waitHtml+'</div>';
   }
   /* ============ TOTAL GOALS (Tournament 2 Overview): prottek player er
-     mot goal — R32 + Round of 16 er match data (hs/as) theke nije hiseb hoy, sob 32 jon
+     mot goal — R32 + Round of 16 + Quarterfinal er match data (hs/as) theke nije hiseb hoy, sob 32 jon
      (R32 pairing ei sobai ache), boro theke choto serial e. Notun result
      (kono match e hs/as) boslei table nije thekei update hoye jabe. ============ */
   function renderT32Goals(){
@@ -3399,6 +3410,12 @@ window.addEventListener("load", syncNavHeight);
     /* Round of 16 er goal o jog hobe (R16 array er hs/as theke) —
        R16 er notun result aslei Total Goals nije thekei barbe. */
     R16.forEach(function(m){
+      if(typeof m.hs==="number") G[m.a.n].goals += m.hs;
+      if(typeof m.as==="number") G[m.b.n].goals += m.as;
+    });
+    /* Quarterfinal er goal o jog hobe (QF array er hs/as theke) —
+       QF er notun result aslei Total Goals nije thekei barbe. */
+    QF.forEach(function(m){
       if(typeof m.hs==="number") G[m.a.n].goals += m.hs;
       if(typeof m.as==="number") G[m.b.n].goals += m.as;
     });
@@ -3422,7 +3439,7 @@ window.addEventListener("load", syncNavHeight);
   }
   renderT32Goals();
   /* ============ সর্বশেষ ম্যাচ (Tournament 2 Overview, আজকের ম্যাচ er niche):
-     Tournament 2 er match data (R32 + Round of 16 er hs/as) theke
+     Tournament 2 er match data (R32 + Round of 16 + Quarterfinal er hs/as) theke
      sorboshesh 2 ta result, newest-first — tarikh + somoy onujayi
      sajano, notun ta age. Age sudhu R32 dekhto, tai R16 er result
      ekhane ashto na — ekhon R16 o ashe. Kono match ei ekhono score na
@@ -3444,6 +3461,9 @@ window.addEventListener("load", syncNavHeight);
     });
     R16.forEach(function(m,i){
       if(typeof m.hs==="number" && typeof m.as==="number"){ played.push({m:m, idx:i, round:"Round of 16", w:KO_DATES.r16[i]}); }
+    });
+    QF.forEach(function(m,i){
+      if(typeof m.hs==="number" && typeof m.as==="number"){ played.push({m:m, idx:i, round:"Quarterfinal", w:KO_DATES.qf[i]}); }
     });
     if(!played.length){
       el.innerHTML = '<div class="card empty-card">এখনো কোনো ফলাফল আসেনি</div>';
@@ -3570,11 +3590,37 @@ window.addEventListener("load", syncNavHeight);
     var html = "";
     for(var i=0;i<4;i++){
       var wA = winnerOf(R16[i*2]), wB = winnerOf(R16[i*2+1]);
-      html += qfTieHtml("Match "+(i+1), wA, wB, KO_DATES.qf[i]);
+      var qm = QF[i];
+      var played = qm && typeof qm.hs==="number" && typeof qm.as==="number";
+      if(played && wA && wB){ html += r16PlayedTieHtml("Match "+(i+1), wA, wB, KO_DATES.qf[i], qm); }
+      else { html += qfTieHtml("Match "+(i+1), wA, wB, KO_DATES.qf[i]); }
     }
     el.innerHTML = html;
   })();
-  fill("ko-sf", 2, "Semifinal", "Quarterfinal বিজয়ী", "Quarterfinal বিজয়ী", KO_DATES.sf);
+  function sfTieHtml(label, pA, pB, w){
+    /* SF slot: ek pasher QF winner jana thakle seikhane winner
+       (naam + flag) bosbe, onno pashe result na asha porjonto
+       "Quarterfinal বিজয়ী" placeholder-i thakbe. */
+    function slotHtml(p){
+      return p ? playerSlot(p) : '<span>Quarterfinal বিজয়ী</span>';
+    }
+    return '<div class="ko-tie"><div class="ko-match">'+label+'</div>'
+      + '<div class="ko-slot">'+slotHtml(pA)+'<span class="ko-score">–</span></div>'
+      + '<div class="ko-slot">'+slotHtml(pB)+'<span class="ko-score">–</span></div>'
+      + koWhenHtml(w) + '</div>';
+  }
+  /* Semifinal: QF winner ra ek ek kore bosbe (SF1 = QF1 vs QF2
+     winner, SF2 = QF3 vs QF4) — result na asha slot e
+     "Quarterfinal বিজয়ী" placeholder thakbe. */
+  (function renderSF(){
+    var el = document.getElementById("ko-sf"); if(!el) return;
+    var html = "";
+    for(var i=0;i<2;i++){
+      var wA = winnerOf(QF[i*2]), wB = winnerOf(QF[i*2+1]);
+      html += sfTieHtml("Match "+(i+1), wA, wB, KO_DATES.sf[i]);
+    }
+    el.innerHTML = html;
+  })();
   fill("ko-final", 1, "Final", "Semifinal বিজয়ী", "Semifinal বিজয়ী", KO_DATES.fin);
 
   /* ============ T32 আজকের ম্যাচ + LIVE COUNTDOWN (Tournament 2 er alada section) ============
@@ -3650,7 +3696,7 @@ window.addEventListener("load", syncNavHeight);
       {d:"2026-11-29", t:"11:00 PM", when:"Sun, 29 Nov 2026, 11:00 PM", round:"Round of 16", a:{n:"HM Junaitul",c:"France",f:"fr"}, b:{n:"Fahad Hossain Khan",c:"Nigeria",f:"ng"}, hs:4, as:2},
       {d:"2026-11-30", t:"10:30 PM", when:"Mon, 30 Nov 2026, 10:30 PM", round:"Round of 16", a:{n:"Rafeeuzzaman Rafee",c:"Iran",f:"ir"}, b:{n:"Nur Islam",c:"Turkey",f:"tr"}, hs:0, as:1},
       {d:"2026-11-30", t:"11:00 PM", when:"Mon, 30 Nov 2026, 11:00 PM", round:"Round of 16", a:{n:"Md Al Amin",c:"Italy",f:"it"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}, hs:0, as:7},
-      {d:"2026-12-01", t:"10:30 PM", when:"Tue, 1 Dec 2026, 10:30 PM", round:"Quarterfinal", a:{n:"Sabbir Rahman",c:"United States",f:"us"}, b:{n:"HM Nahidul Islam",c:"Australia",f:"au"}},
+      {d:"2026-12-01", t:"10:30 PM", when:"Tue, 1 Dec 2026, 10:30 PM", round:"Quarterfinal", a:{n:"Sabbir Rahman",c:"United States",f:"us"}, b:{n:"HM Nahidul Islam",c:"Australia",f:"au"}, hs:0, as:3},
       {d:"2026-12-01", t:"11:00 PM", when:"Tue, 1 Dec 2026, 11:00 PM", round:"Quarterfinal", a:{n:"Mohashin Mia",c:"Ivory Coast",f:"ci"}, b:{n:"Al Shahriar",c:"Uruguay",f:"uy"}},
       {d:"2026-12-02", t:"10:30 PM", when:"Wed, 2 Dec 2026, 10:30 PM", round:"Quarterfinal", a:{n:"Yasir Arafat Simanto",c:"Austria",f:"at"}, b:{n:"HM Junaitul",c:"France",f:"fr"}},
       {d:"2026-12-02", t:"11:00 PM", when:"Wed, 2 Dec 2026, 11:00 PM", round:"Quarterfinal", a:{n:"Nur Islam",c:"Turkey",f:"tr"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}},
