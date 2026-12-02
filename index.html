@@ -829,6 +829,10 @@
   }
   .champ .trophy{font-family:"Archivo",sans-serif;font-weight:900;font-size:22px;color:var(--gold);letter-spacing:.02em}
   .champ p{margin:0;color:#B9CBE6;font-size:14px;line-height:1.5}
+  .tie .slot-who{display:flex;align-items:center;gap:9px;min-width:0}
+  .tie .slot-who .player-photo{width:30px;height:30px}
+  .player-photo.ph{display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--muted);border-style:dashed;background:transparent}
+  .champ-trophy{width:110px;height:auto;border-radius:12px;margin:2px auto 4px;display:block;border:1px solid rgba(212,175,55,.45)}
 
   .grid2{display:grid;gap:30px}
   @media (min-width:860px){.grid2{grid-template-columns:1.15fr .85fr;align-items:start}}
@@ -1861,14 +1865,14 @@
         <div class="card tie">
           <div class="leg">
             <div class="leg-head"><span class="leg-label">Leg 1</span></div>
-            <div class="slot"><span>Kamrul Hassan <span class="ha home">(Home)</span></span><span>SF-1</span></div>
-            <div class="slot"><span>Nazmuz Sakib <span class="ha away">(Away)</span></span><span>SF-1</span></div>
+            <div class="slot"><span class="slot-who"><img class="player-photo" src="assets/players/kamrul-psg-photo.webp" alt="Kamrul Hassan" loading="lazy" />Kamrul Hassan <span class="ha home">(Home)</span></span><span>SF-1</span></div>
+            <div class="slot"><span class="slot-who"><img class="player-photo" src="assets/players/nazmuz-rma-photo.webp" alt="Nazmuz Sakib" loading="lazy" />Nazmuz Sakib <span class="ha away">(Away)</span></span><span>SF-1</span></div>
             <p class="leg-time">সময় পরে জানানো হবে</p>
           </div>
           <div class="leg">
             <div class="leg-head"><span class="leg-label">Leg 2</span></div>
-            <div class="slot"><span>Nazmuz Sakib <span class="ha home">(Home)</span></span><span>SF-1</span></div>
-            <div class="slot"><span>Kamrul Hassan <span class="ha away">(Away)</span></span><span>SF-1</span></div>
+            <div class="slot"><span class="slot-who"><img class="player-photo" src="assets/players/nazmuz-rma-photo.webp" alt="Nazmuz Sakib" loading="lazy" />Nazmuz Sakib <span class="ha home">(Home)</span></span><span>SF-1</span></div>
+            <div class="slot"><span class="slot-who"><img class="player-photo" src="assets/players/kamrul-psg-photo.webp" alt="Kamrul Hassan" loading="lazy" />Kamrul Hassan <span class="ha away">(Away)</span></span><span>SF-1</span></div>
             <p class="leg-time">সময় পরে জানানো হবে</p>
           </div>
           <p class="tie-note">গ্রুপ স্টেজ শেষ হলে এখানে আসল নাম বসবে।</p>
@@ -1876,14 +1880,14 @@
         <div class="card tie">
           <div class="leg">
             <div class="leg-head"><span class="leg-label">Leg 1</span></div>
-            <div class="slot"><span>Sakil Mirza <span class="ha home">(Home)</span></span><span>SF-2</span></div>
-            <div class="slot"><span>Sahinul Islam <span class="ha away">(Away)</span></span><span>SF-2</span></div>
+            <div class="slot"><span class="slot-who"><img class="player-photo" src="assets/players/sakil-bvb-photo.webp" alt="Sakil Mirza" loading="lazy" />Sakil Mirza <span class="ha home">(Home)</span></span><span>SF-2</span></div>
+            <div class="slot"><span class="slot-who"><img class="player-photo" src="assets/players/sahinul-mun-photo.webp" alt="Sahinul Islam" loading="lazy" />Sahinul Islam <span class="ha away">(Away)</span></span><span>SF-2</span></div>
             <p class="leg-time">সময় পরে জানানো হবে</p>
           </div>
           <div class="leg">
             <div class="leg-head"><span class="leg-label">Leg 2</span></div>
-            <div class="slot"><span>Sahinul Islam <span class="ha home">(Home)</span></span><span>SF-2</span></div>
-            <div class="slot"><span>Sakil Mirza <span class="ha away">(Away)</span></span><span>SF-2</span></div>
+            <div class="slot"><span class="slot-who"><img class="player-photo" src="assets/players/sahinul-mun-photo.webp" alt="Sahinul Islam" loading="lazy" />Sahinul Islam <span class="ha home">(Home)</span></span><span>SF-2</span></div>
+            <div class="slot"><span class="slot-who"><img class="player-photo" src="assets/players/sakil-bvb-photo.webp" alt="Sakil Mirza" loading="lazy" />Sakil Mirza <span class="ha away">(Away)</span></span><span>SF-2</span></div>
             <p class="leg-time">সময় পরে জানানো হবে</p>
           </div>
           <p class="tie-note">হোম অ্যান্ড অ্যাওয়ে — দুই লেগ মিলে উইনার ফাইনালে।</p>
@@ -1894,14 +1898,14 @@
         <div class="card tie">
           <div class="leg">
             <div class="leg-head"><span class="leg-label">Leg 1</span></div>
-            <div class="slot"><span>Winner SF-1 <span class="ha home">(Home)</span></span><span>FINAL</span></div>
-            <div class="slot"><span>Winner SF-2 <span class="ha away">(Away)</span></span><span>FINAL</span></div>
+            <div class="slot"><span class="slot-who"><span class="player-photo ph">?</span>Winner SF-1 <span class="ha home">(Home)</span></span><span>FINAL</span></div>
+            <div class="slot"><span class="slot-who"><span class="player-photo ph">?</span>Winner SF-2 <span class="ha away">(Away)</span></span><span>FINAL</span></div>
             <p class="leg-time">সময় পরে জানানো হবে</p>
           </div>
           <div class="leg">
             <div class="leg-head"><span class="leg-label">Leg 2</span></div>
-            <div class="slot"><span>Winner SF-2 <span class="ha home">(Home)</span></span><span>FINAL</span></div>
-            <div class="slot"><span>Winner SF-1 <span class="ha away">(Away)</span></span><span>FINAL</span></div>
+            <div class="slot"><span class="slot-who"><span class="player-photo ph">?</span>Winner SF-2 <span class="ha home">(Home)</span></span><span>FINAL</span></div>
+            <div class="slot"><span class="slot-who"><span class="player-photo ph">?</span>Winner SF-1 <span class="ha away">(Away)</span></span><span>FINAL</span></div>
             <p class="leg-time">সময় পরে জানানো হবে</p>
           </div>
           <p class="tie-note">দুই লেগের ফাইনাল — মোট স্কোরে চ্যাম্পিয়ন ঠিক হবে।</p>
@@ -1910,6 +1914,7 @@
       <div class="bcol">
         <h3>Champion</h3>
         <div class="card champ">
+          <img class="champ-trophy" src="assets/ucl-trophy.jpg" alt="UCL Trophy" loading="lazy" />
           <div class="trophy">★ UCL CHAMPION ★</div>
           <p>ফাইনাল শেষ হলে চ্যাম্পিয়নের নাম এখানে বড় করে দেখাবে।</p>
         </div>
