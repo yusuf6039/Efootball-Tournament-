@@ -3252,15 +3252,16 @@ window.addEventListener("load", syncNavHeight);
   }
   /* ============ KNOCKOUT (R16 → FINAL) TARIKH — user er plan (2026-11-22):
      protidin 2 ta kore match, 10:30 PM / 11:00 PM (Asia/Dhaka) —
-     R16: 27-30 Nov, QF: 1-2 Dec, SF: 3 Dec, Final: 4 Dec 2026.
+     R16: 27-30 Nov, QF: 1-2 Dec, SF: 3-4 Dec (SF1 Thu 10:30 PM,
+     SF2 Fri 11:00 PM), Final: TBD — date pore janano hobe.
      Sudhu tarikh/somoy bosano hoyeche; winner slot gula ager motoi
      placeholder thakbe, result asle winner rule onujayi bosbe —
      kono winner invent kora hoy nai. ============ */
   var KO_DATES = {
     r16: ["Fri, 27 Nov 2026 · 10:30 PM","Fri, 27 Nov 2026 · 11:00 PM","Sat, 28 Nov 2026 · 10:30 PM","Sat, 28 Nov 2026 · 11:00 PM","Sun, 29 Nov 2026 · 10:30 PM","Sun, 29 Nov 2026 · 11:00 PM","Mon, 30 Nov 2026 · 10:30 PM","Mon, 30 Nov 2026 · 11:00 PM"],
     qf: ["Tue, 1 Dec 2026 · 10:30 PM","Tue, 1 Dec 2026 · 11:00 PM","Wed, 2 Dec 2026 · 10:30 PM","Wed, 2 Dec 2026 · 11:00 PM"],
-    sf: ["Thu, 3 Dec 2026 · 10:30 PM","Thu, 3 Dec 2026 · 11:00 PM"],
-    fin: ["Fri, 4 Dec 2026 · 10:30 PM"]
+    sf: ["Thu, 3 Dec 2026 · 10:30 PM","Fri, 4 Dec 2026 · 11:00 PM"],
+    fin: []
   };
   /* ko-when row: w ("Fri, 27 Nov 2026 · 10:30 PM") thakle R32 card er
      motoi BAM e date, DAN e time + UPCOMING badge; w na thakle ager
@@ -3701,8 +3702,7 @@ window.addEventListener("load", syncNavHeight);
       {d:"2026-12-02", t:"10:30 PM", when:"Wed, 2 Dec 2026, 10:30 PM", round:"Quarterfinal", a:{n:"Yasir Arafat Simanto",c:"Austria",f:"at"}, b:{n:"HM Junaitul",c:"France",f:"fr"}},
       {d:"2026-12-02", t:"11:00 PM", when:"Wed, 2 Dec 2026, 11:00 PM", round:"Quarterfinal", a:{n:"Nur Islam",c:"Turkey",f:"tr"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}},
       {d:"2026-12-03", t:"10:30 PM", when:"Thu, 3 Dec 2026, 10:30 PM", round:"Semifinal", a:{n:"Quarterfinal বিজয়ী",ph:true}, b:{n:"Quarterfinal বিজয়ী",ph:true}},
-      {d:"2026-12-03", t:"11:00 PM", when:"Thu, 3 Dec 2026, 11:00 PM", round:"Semifinal", a:{n:"Quarterfinal বিজয়ী",ph:true}, b:{n:"Quarterfinal বিজয়ী",ph:true}},
-      {d:"2026-12-04", t:"10:30 PM", when:"Fri, 4 Dec 2026, 10:30 PM", round:"Final", a:{n:"Semifinal বিজয়ী",ph:true}, b:{n:"Semifinal বিজয়ী",ph:true}}
+      {d:"2026-12-04", t:"11:00 PM", when:"Fri, 4 Dec 2026, 11:00 PM", round:"Semifinal", a:{n:"Quarterfinal বিজয়ী",ph:true}, b:{n:"Quarterfinal বিজয়ী",ph:true}}
     ];
     /* Desher jersey pora generic HALF BODY (matha theke komor) footballer visual
        (matha theke komor, haat soho, pichone boro flag) — flag code
