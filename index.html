@@ -3863,6 +3863,11 @@ window.addEventListener("load", syncNavHeight);
         for(var i=0;i<CD_MATCHES.length;i++){
           if(parseStart(CD_MATCHES[i]) > now) upcoming.push(CD_MATCHES[i]);
         }
+        /* Array order e SF1 (5 Dec) SF2 (4 Dec) er age ache — sort na
+           korle "samner prothom match" hisebe 5 Dec er ta ashto, 4 Dec
+           er ta bad porto. Tai start time diye sort kore sobcheye
+           kacher upcoming match er din ta neoa hoy. */
+        upcoming.sort(function(a,b){ return parseStart(a) - parseStart(b); });
         if(!upcoming.length){
           grid.innerHTML = "";
           grid.hidden = true;
