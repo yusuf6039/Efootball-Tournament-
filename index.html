@@ -3338,6 +3338,15 @@ window.addEventListener("load", syncNavHeight);
     {a:{n:"Yasir Arafat Simanto",c:"Austria",f:"at"}, b:{n:"HM Junaitul",c:"France",f:"fr"}, hs:4, as:3},
     {a:{n:"Nur Islam",c:"Turkey",f:"tr"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}, hs:2, as:3}
   ];
+  /* ============ Semifinal: RESULT (hs/as) ekhane rakha hoy —
+     bracket er pairing QF winner theke auto ashe (renderSF), kintu
+     result ekhanei bosbe — Final slot + Total Goals er jonno.
+     Notun SF result asle ekhane hs/as bosbe; 2 ta match er pairing
+     CD_MATCHES er sathei miliye rakha. ============ */
+  var SF = [
+    {a:{n:"HM Nahidul Islam",c:"Australia",f:"au"}, b:{n:"Mohashin Mia",c:"Ivory Coast",f:"ci"}},
+    {a:{n:"Yasir Arafat Simanto",c:"Austria",f:"at"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}, hs:2, as:4}
+  ];
   /* ============ HERO STATS (Tournament 2): poster design er 4 ta card er
      value DATA theke auto hiseb hoy, hardcode na —
      অংশগ্রহণকারী = R32 pairing er sob unique player,
@@ -3399,7 +3408,7 @@ window.addEventListener("load", syncNavHeight);
       + '<div class="ko-when"><span class="kw-date">'+wDate+'</span><span class="kw-right"><span class="kw-time">'+wTime+'</span>'+statusHtml+'</span></div>'+waitHtml+'</div>';
   }
   /* ============ TOTAL GOALS (Tournament 2 Overview): prottek player er
-     mot goal — R32 + Round of 16 + Quarterfinal er match data (hs/as) theke nije hiseb hoy, sob 32 jon
+     mot goal — R32 + Round of 16 + Quarterfinal + Semifinal er match data (hs/as) theke nije hiseb hoy, sob 32 jon
      (R32 pairing ei sobai ache), boro theke choto serial e. Notun result
      (kono match e hs/as) boslei table nije thekei update hoye jabe. ============ */
   function renderT32Goals(){
@@ -3425,6 +3434,12 @@ window.addEventListener("load", syncNavHeight);
       if(typeof m.hs==="number") G[m.a.n].goals += m.hs;
       if(typeof m.as==="number") G[m.b.n].goals += m.as;
     });
+    /* Semifinal er goal o jog hobe (SF array er hs/as theke) —
+       SF er notun result aslei Total Goals nije thekei barbe. */
+    SF.forEach(function(m){
+      if(typeof m.hs==="number") G[m.a.n].goals += m.hs;
+      if(typeof m.as==="number") G[m.b.n].goals += m.as;
+    });
     var list = Object.keys(G).map(function(k){ return G[k]; });
     list.sort(function(x,y){ return y.goals-x.goals || x.name.localeCompare(y.name); });
     var anyScored = list.some(function(p){ return p.goals>0; });
@@ -3445,7 +3460,7 @@ window.addEventListener("load", syncNavHeight);
   }
   renderT32Goals();
   /* ============ সর্বশেষ ম্যাচ (Tournament 2 Overview, আজকের ম্যাচ er niche):
-     Tournament 2 er match data (R32 + Round of 16 + Quarterfinal er hs/as) theke
+     Tournament 2 er match data (R32 + Round of 16 + Quarterfinal + Semifinal er hs/as) theke
      sorboshesh 2 ta result, newest-first — tarikh + somoy onujayi
      sajano, notun ta age. Age sudhu R32 dekhto, tai R16 er result
      ekhane ashto na — ekhon R16 o ashe. Kono match ei ekhono score na
@@ -3470,6 +3485,9 @@ window.addEventListener("load", syncNavHeight);
     });
     QF.forEach(function(m,i){
       if(typeof m.hs==="number" && typeof m.as==="number"){ played.push({m:m, idx:i, round:"Quarterfinal", w:KO_DATES.qf[i]}); }
+    });
+    SF.forEach(function(m,i){
+      if(typeof m.hs==="number" && typeof m.as==="number"){ played.push({m:m, idx:i, round:"Semifinal", w:KO_DATES.sf[i]}); }
     });
     if(!played.length){
       el.innerHTML = '<div class="card empty-card">এখনো কোনো ফলাফল আসেনি</div>';
@@ -3623,11 +3641,26 @@ window.addEventListener("load", syncNavHeight);
     var html = "";
     for(var i=0;i<2;i++){
       var wA = winnerOf(QF[i*2]), wB = winnerOf(QF[i*2+1]);
-      html += sfTieHtml("Match "+(i+1), wA, wB, KO_DATES.sf[i]);
+      var sm = SF[i];
+      var played = sm && typeof sm.hs==="number" && typeof sm.as==="number";
+      if(played && wA && wB){ html += r16PlayedTieHtml("Match "+(i+1), wA, wB, KO_DATES.sf[i], sm); }
+      else { html += sfTieHtml("Match "+(i+1), wA, wB, KO_DATES.sf[i]); }
     }
     el.innerHTML = html;
   })();
-  fill("ko-final", 1, "Final", "Semifinal বিজয়ী", "Semifinal বিজয়ী", KO_DATES.fin);
+  /* Final: SF winner ra ek ek kore bosbe (Final = SF1 vs SF2 winner) —
+     result na asha slot e "Semifinal বিজয়ী" placeholder-i thakbe. */
+  (function renderFinal(){
+    var el = document.getElementById("ko-final"); if(!el) return;
+    var wA = winnerOf(SF[0]), wB = winnerOf(SF[1]);
+    function slotHtml(p){
+      return p ? playerSlot(p) : '<span>Semifinal বিজয়ী</span>';
+    }
+    el.innerHTML = '<div class="ko-tie"><div class="ko-match">Final 1</div>'
+      + '<div class="ko-slot">'+slotHtml(wA)+'<span class="ko-score">–</span></div>'
+      + '<div class="ko-slot">'+slotHtml(wB)+'<span class="ko-score">–</span></div>'
+      + koWhenHtml(KO_DATES.fin && KO_DATES.fin[0]) + '</div>';
+  })();
 
   /* ============ T32 আজকের ম্যাচ + LIVE COUNTDOWN (Tournament 2 er alada section) ============
      Section er heading "আজকের ম্যাচ" — oi din er 2 ta match-i reference
@@ -3707,7 +3740,7 @@ window.addEventListener("load", syncNavHeight);
       {d:"2026-12-02", t:"10:30 PM", when:"Wed, 2 Dec 2026, 10:30 PM", round:"Quarterfinal", a:{n:"Yasir Arafat Simanto",c:"Austria",f:"at"}, b:{n:"HM Junaitul",c:"France",f:"fr"}, hs:4, as:3},
       {d:"2026-12-02", t:"11:00 PM", when:"Wed, 2 Dec 2026, 11:00 PM", round:"Quarterfinal", a:{n:"Nur Islam",c:"Turkey",f:"tr"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}, hs:2, as:3},
       {d:"2026-12-05", t:"11:00 PM", when:"Sat, 5 Dec 2026, 11:00 PM", round:"Semifinal", a:{n:"HM Nahidul Islam",c:"Australia",f:"au"}, b:{n:"Mohashin Mia",c:"Ivory Coast",f:"ci"}},
-      {d:"2026-12-04", t:"11:00 PM", when:"Fri, 4 Dec 2026, 11:00 PM", round:"Semifinal", a:{n:"Yasir Arafat Simanto",c:"Austria",f:"at"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}}
+      {d:"2026-12-04", t:"11:00 PM", when:"Fri, 4 Dec 2026, 11:00 PM", round:"Semifinal", a:{n:"Yasir Arafat Simanto",c:"Austria",f:"at"}, b:{n:"ইলিয়াছ খান আকাশ",c:"Egypt",f:"eg"}, hs:2, as:4}
     ];
     /* Desher jersey pora generic HALF BODY (matha theke komor) footballer visual
        (matha theke komor, haat soho, pichone boro flag) — flag code
